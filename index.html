@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小红书户外徒步 · 上周热门 Top 10</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    background: #f0f2f5;
+    color: #1a1a1a;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  header {
+    background: linear-gradient(135deg, #2d6a4f 0%, #52b788 50%, #74c69d 100%);
+    color: white;
+    text-align: center;
+    padding: 60px 20px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L55 50 L5 50 Z' fill='rgba(255,255,255,0.04)'/%3E%3C/svg%3E") repeat;
+  }
+  header h1 {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    position: relative;
+  }
+  header .subtitle {
+    margin-top: 12px;
+    font-size: 1rem;
+    opacity: 0.85;
+    position: relative;
+  }
+  header .badge {
+    display: inline-block;
+    margin-top: 18px;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    backdrop-filter: blur(4px);
+    position: relative;
+  }
+
+  /* ── Grid ── */
+  .grid {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  }
+
+  .card-rank {
+    position: absolute;
+    top: 12px; left: 12px;
+    font-size: 1.6rem;
+    z-index: 2;
+    filter: drop-shadow(0 1px 3px rgba(0,0,0,0.4));
+  }
+
+  .card-cover {
+    width: 100%;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    background: #e8f4ea;
+    flex-shrink: 0;
+  }
+  .card-cover img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  .card:hover .card-cover img {
+    transform: scale(1.04);
+  }
+  .cover-fallback {
+    width: 100%; height: 100%;
+    align-items: center; justify-content: center;
+    font-size: 4rem;
+    background: linear-gradient(135deg,#d8f3dc,#b7e4c7);
+  }
+
+  .card-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: #888;
+  }
+  .author { font-weight: 500; color: #52b788; }
+
+  .card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #1a1a1a;
+  }
+
+  .card-desc {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: #555;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+  }
+
+  .card-stats {
+    display: flex;
+    gap: 16px;
+    font-size: 0.88rem;
+    color: #444;
+    padding: 10px 0;
+    border-top: 1px solid #f0f0f0;
+  }
+  .card-stats span { display: flex; align-items: center; gap: 4px; }
+
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #2d6a4f;
+    text-decoration: none;
+    padding: 8px 14px;
+    background: #f0faf4;
+    border-radius: 8px;
+    transition: background 0.15s;
+    align-self: flex-start;
+  }
+  .card-link:hover { background: #d8f3dc; }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: #aaa;
+    font-size: 0.8rem;
+    border-top: 1px solid #e8e8e8;
+    background: white;
+  }
+
+  @media (max-width: 480px) {
+    .grid { grid-template-columns: 1fr; gap: 16px; padding: 0 12px 40px; }
+    header { padding: 40px 16px 36px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏔️ 小红书户外徒步</h1>
+  <p class="subtitle">上周热门内容 Top 10 · 5月11日—18日</p>
+  <span class="badge">📊 扫描 164 条笔记 · 按点赞量排序</span>
+</header>
+
+<div class="grid">
+
+    <div class="card" onclick="window.open('https://www.xiaohongshu.com/explore/69deb541000000001a033840','_blank')">
+      <div class="card-rank">🥇</div>
+      <div class="card-cover">
+        <img src="http://sns-webpic-qc.xhscdn.com/202605181705/a6fefc54db45db85ead42c08ac84a3bc/notes_pre_post/1040g3k031uv3to7d3q304a7iod3d12joistq6oo!nd_dft_wlteh_webp_3" alt="停止内耗，去户外就这么发‼️" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback" style="display:none">🏔️</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="author">@朱脑花</span>
+          <span class="pt">6天前</span>
+        </div>
+        <h2 class="card-title">停止内耗，去户外就这么发‼️</h2>
+        <p class="card-desc">-<br>被山抱在怀里的人<br>先拥有春天<br>-<br>林子大了<br>什么鸟事<br>都小了<br>-<br>山上的牛马<br>没有要马上做的事<br>就剩下牛啦<br>-<br>在山上头丢掉<br>让人下头的事<br>-<br>山不在高<br>高兴就行<br>-<br>进山和准备进山的日子里<br>祝你都高兴～<br><br>#一万种旅行howto[话题]# #为山峰做一次创作[话题]# #遛遛生活[话题]# #五一出游[话题]# #对我友好的旅行[话题]# #友好旅行计划[话题]# #howto过春天[话题]# #colorwalk[话题]# #ourspring[话题]# #交换春天[话题]# #户外徒步[话题]# #爬山[话题]# #文案[话题]# #朋友圈[话题]# #治愈[话题]# #我会被文字</p>
+        <div class="card-stats">
+          <span>👍 1.0万</span>
+          <span>❤️ 4.9k</span>
+          <span>💬 213</span>
+        </div>
+        <a class="card-link" href="https://www.xiaohongshu.com/explore/69deb541000000001a033840" target="_blank" onclick="event.stopPropagation()">
+          在小红书查看 →
+        </a>
+      </div>
+    </div>
+    <div class="card" onclick="window.open('https://www.xiaohongshu.com/explore/69fa9359000000001002d000','_blank')">
+      <div class="card-rank">🥈</div>
+      <div class="card-cover">
+        <img src="http://sns-webpic-qc.xhscdn.com/202605181705/d29fcb62103f975010c0c74cb63e0889/c/oss-sg/notes_pre_post/1040g3mo31vpg4qkp7g005q5uhh4mbfmpih47kko!nd_dft_wlteh_webp_3" alt="多洛米蒂" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback" style="display:none">🏔️</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="author">@Siiiiiip</span>
+          <span class="pt">5天前</span>
+        </div>
+        <h2 class="card-title">多洛米蒂</h2>
+        <p class="card-desc">一次小远足 🧌🥰#意大利[话题]# #多洛米蒂[话题]# #徒步丈量世界[话题]# #理光[话题]#</p>
+        <div class="card-stats">
+          <span>👍 4.3k</span>
+          <span>❤️ 522</span>
+          <span>💬 137</span>
+        </div>
+        <a class="card-link" href="https://www.xiaohongshu.com/explore/69fa9359000000001002d000" target="_blank" onclick="event.stopPropagation()">
+          在小红书查看 →
+        </a>
+      </div>
+    </div>
+    <div class="card" onclick="window.open('https://www.xiaohongshu.com/explore/69f57e89000000003700efa4','_blank')">
+      <div class="card-rank">🥉</div>
+      <div class="card-cover">
+        <img src="http://sns-webpic-qc.xhscdn.com/202605181705/e47840f6252f3d1a0ca776fbf304e482/notes_pre_post/1040g3k831vlcv1eq3q905q7segmtucgagt0bhcg!nd_dft_wlteh_webp_3" alt="黄山一日游攻略" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback" style="display:none">🏔️</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="author">@明朴</span>
+          <span class="pt">6天前</span>
+        </div>
+        <h2 class="card-title">黄山一日游攻略</h2>
+        <p class="card-desc">黄山一日游交通攻略｜飞机/高铁到景区怎么走？直接抄作业！⛰️<br>第一次去黄山真的不要搞错目的地！<br>真正进山一般是到：**黄山风景区南大门，也就是汤口换乘中心**。<br>🚄 **高铁到黄山**<br>目的地选：**黄山北站**<br>出站后可以坐：<br>旅游专线大巴 / 打车 / 拼车<br>直达：**黄山风景区南大门（汤口换乘中心）**<br>车程大概 **50–60分钟**，专线大巴参考约 **30元/人**。<br>✈️ **飞机到黄山**<br>目的地选：**黄山屯溪国际机场**<br>到达后可以坐：<br>机场大巴 / 打车 / 网约车<br>前往：**黄山风景区南大门（汤口换乘中心）**<br>车程大概 **1小时左右**，机场大巴参考约 **20元/</p>
+        <div class="card-stats">
+          <span>👍 1.5k</span>
+          <span>❤️ 2.1k</span>
+          <span>💬 107</span>
+        </div>
+        <a class="card-link" href="https://www.xiaohongshu.com/explore/69f57e89000000003700efa4" target="_blank" onclick="event.stopPropagation()">
+          在小红书查看 →
+        </a>
+      </div>
+    </div>
+    <div class="card" onclick="window.open('https://www.xiaohongshu.com/explore/69edeec60000000038037967','_blank')">
+      <div class="card-rank">4️⃣</div>
+      <div class="card-cover">
+        <img src="http://sns-webpic-qc.xhscdn.com/202605181705/097dbe7ea238e9c0aace03bc24c1038d/1040g00831ve1j8872i0045kh8to0qngievrmv9o!nd_dft_wlteh_webp_3" alt="就要这么明媚！！" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback" style="display:none">🏔️</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="author">@孙热烈🔥</span>
+          <span class="pt">05-11</span>
+        </div>
+        <h2 class="card-title">就要这么明媚！！</h2>
+        <p class="card-desc">北京的初夏徒步，真的太适合出逃山野了✨<br><br>26度的天气刚刚好，不闷不晒，山风裹着草木的清爽，吹走所有城市里积攒的焦虑和疲惫。<br><br>这次打卡的徒步线，据说最近沿途会有很多碎石子路上特别滑，特意选了双户外万金油EX3～<br>👟：BOA款FUGA EX3<br>🧢：黑色速干帽<br>🧥：黑色透气冲锋衣<br>🩳：速干运动短裤<br><br>路上有不少坡度不小的陡坡路段，时而松软起伏的土路，时而硌脚颠簸的碎石子路。事实证明选对鞋子真的是整趟旅程最大的底气，在抓地力这方面EX3真是牢牢掌握话语权，全掌V底无论下坡还是转身迈步，都不用担心打滑，全程走得从容自在。<br><br>中途还能走到湖边，近距离触碰清透的湖水，山水环绕的视野开阔到让人忍不</p>
+        <div class="card-stats">
+          <span>👍 1.4k</span>
+          <span>❤️ 387</span>
+          <span>💬 114</span>
+        </div>
+        <a class="card-link" href="https://www.xiaohongshu.com/explore/69edeec60000000038037967" target="_blank" onclick="event.stopPropagation()">
+          在小红书查看 →
+        </a>
+      </div>
+    </div>
+    <div class="card" onclick="window.open('https://www.xiaohongshu.com/explore/69ee11ba000000003601ea94','_blank')">
+      <div class="card-rank">5️⃣</div>
+      <div class="card-cover">
+        <img src="http://sns-webpic-qc.xhscdn.com/202605181705/980246c13f0f9cab12c8f12768a93bd4/note_pre_post_uhdr/1040g3r831ve5qtsvjq605ngvp6gg8kmk6ptupk8!nd_dft_wlteh_webp_3" alt="（视频内容）" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback" style="display:none">🏔️</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="author">@丢丢</span>
+          <span class="pt">4天前</span>
+        </div>
+        <h2 class="card-title">（视频内容）</h2>
+        <p class="card-desc">🌿宁波小梵净山｜周末徒步治愈天花板<br>不用去贵州！宁波藏着一处梵天净土，人少景美还不累，新手友好，氛围感直接拉满✨<br>📍地点：鄞州横溪·五都头（小梵净山）<br>🧭导航：白云延祥禅寺<br>🥾路线：白云延祥禅寺→凤凰岭古道→五都头→塔神岩（精华环线约6-8km全程11.5km左右）<br>📈难度：⭐⭐（爬升300m+，小白/亲子无压力）<br>▫️塔神岩·小梵净山金顶<br>三面悬崖的天然石柱，孤峰耸立，像极了梵净山红云金顶！站在岩石边俯瞰，群山、茶园、水库尽收眼底，云雾来时直接闯入仙境🌫️<br>▫️五都头茶园·治愈绿海（现收费10元/人）<br>层层叠叠的绿茶梯田，顺着山势铺展开来，风吹过满眼清新。山顶观景台是绝佳出片点，随手拍都是山</p>
+        <div class="card-stats">
+          <span>👍 939</span>
+          <span>❤️ 1.2k</span>
+          <span>💬 80</span>
+        </div>
+        <a class="card-link" href="https://www.xiaohongshu.com/explore/69ee11ba000000003601ea94" target="_blank" onclick="event.stopPropagation()">
+          在小红书查看 →
+        </a>
+      </div>
+    </div>
+    <div class="card" onclick="window.open('https://www.xiaohongshu.com/explore/69ff30990000000022027900','_blank')">
+      <div class="card-rank">6️⃣</div>
+      <div class="card-cover">
+        <img src="http://sns-webpic-qc.xhscdn.com/202605181705/0034162ee990e1b0c4da89e95a1d9fc5/notes_pre_post/1040g3k031vusd1o3ii104a0l17ndb09ckghdpro!nd_dft_wlteh_webp_3" alt="🫧º·𝑆𝑢𝑚𝑚𝑒𝑟 𝐻𝑖𝑘𝑖𝑛𝑔˚✿˖°⊹" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback" style="display:none">🏔️</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="author">@Mikakamii</span>
+          <span class="pt">5天前</span>
+        </div>
+        <h2 class="card-title">🫧º·𝑆𝑢𝑚𝑚𝑒𝑟 𝐻𝑖𝑘𝑖𝑛𝑔˚✿˖°⊹</h2>
+        <p class="card-desc">初夏就要钻进森林里<br>吸一口满满的绿色～(:3っ )っ<br><br>每年的这个时候<br>都要来一次走马岗<br>虽然这里已变成江浙沪大热门路线！<br>但完全不影响我对它的喜欢～<br><br>只要起得早一点点～<br>就能赶在大部队到达之前<br>拥有✨一整片 清晨安静的森林<br>这种感觉真的太幸福⌯ᵔᗜᵔ⌯ಣ<br><br>枝叶沙沙、溪流声 还有啄木鸟的dododo<br>组成完美的bgm<br>满眼的绿色<br>是初夏里清爽又生机盎然的一面～<br><br>这次穿的 Outopia Astra星野羊毛 Tee<br>轻薄又软糯～₊⁺♡‌₊⁺<br>早上森林里有点凉<br>走起来又会微微出汗<br>但一路都很舒服清爽<br>不会闷闷地贴在身上～<br><br>背后的小图案也超级可爱•̀֊•́<br>有种偷偷把户外小故事穿在</p>
+        <div class="card-stats">
+          <span>👍 773</span>
+          <span>❤️ 205</span>
+          <span>💬 54</span>
+        </div>
+        <a class="card-link" href="https://www.xiaohongshu.com/explore/69ff30990000000022027900" target="_blank" onclick="event.stopPropagation()">
+          在小红书查看 →
+        </a>
+      </div>
+    </div>
+    <div class="card" onclick="window.open('https://www.xiaohongshu.com/explore/69eeee9a000000003700ef8d','_blank')">
+      <div class="card-rank">7️⃣</div>
+      <div class="card-cover">
+        <img src="http://sns-webpic-qc.xhscdn.com/202605181705/abbb7d8587ac4415170709cd77625e51/notes_pre_post/1040g3k031vescaaujq105n5s0lf43j27ktell8o!nd_dft_wlteh_webp_3" alt="看似九寨沟 实则翡翠湖（附保姆级路线）" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback" style="display:none">🏔️</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="author">@疯狂老奶（爱徒步）</span>
+          <span class="pt">2天前</span>
+        </div>
+        <h2 class="card-title">看似九寨沟 实则翡翠湖（附保姆级路线）</h2>
+        <p class="card-desc">树山翡翠湖一日小环线体验感拉满，趣味十足！！<br>翡翠湖的这一抹透亮的绿，像发光的宝石沉在湖底<br>真的值得一看，发朋友quan都以为我去了九寨沟<br>山上长满了洋槐花，整座山都弥漫着香气，大口呼吸，太美妙了<br><br>🚶关于路线<br>🏞️全程7.5公里（包含去山洞），算拍照玩的时间，徒步4小时，难度适中，两段爬升，沿途景色很美，经过茶园、树林、翡翠湖、山洞、大阳山风景区，天气好随手拍都出片。<br>📍起终点为“树山生态村木栈道-入口”导航这个位置就可以，有停车场。<br><br>⚠️tips<br>1️⃣防滑鞋，下坡路段有些滑，我不注意就滑倒了<br>2️⃣防晒，山上空气好同时太阳大，化学+物理防晒不能少<br>3️⃣补给，带两瓶水和自己喜欢的零</p>
+        <div class="card-stats">
+          <span>👍 719</span>
+          <span>❤️ 821</span>
+          <span>💬 109</span>
+        </div>
+        <a class="card-link" href="https://www.xiaohongshu.com/explore/69eeee9a000000003700ef8d" target="_blank" onclick="event.stopPropagation()">
+          在小红书查看 →
+        </a>
+      </div>
+    </div>
+    <div class="card" onclick="window.open('https://www.xiaohongshu.com/explore/6a01b03400000000360337bc','_blank')">
+      <div class="card-rank">8️⃣</div>
+      <div class="card-cover">
+        <img src="http://sns-webpic-qc.xhscdn.com/202605181705/80fb4108cfd608ac374989d476339a3e/1040g0083201asm152g005oupse3pt8gfc52s64o!nd_dft_wlteh_webp_3" alt="谈仙岭古道苦楝花开，徒步将山湖海尽收眼底！" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback" style="display:none">🏔️</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="author">@超超超姐</span>
+          <span class="pt">6天前</span>
+        </div>
+        <h2 class="card-title">谈仙岭古道苦楝花开，徒步将山湖海尽收眼底！</h2>
+        <p class="card-desc">#徒步[话题]# #上海周边游[话题]# #谈仙岭古道[话题]# #嘉兴[话题]# #南北湖[话题]# #海宁[话题]# #徒步路线推荐[话题]# #一日徒步[话题]# #亲子徒步[话题]# #爬山[话题]#</p>
+        <div class="card-stats">
+          <span>👍 519</span>
+          <span>❤️ 768</span>
+          <span>💬 79</span>
+        </div>
+        <a class="card-link" href="https://www.xiaohongshu.com/explore/6a01b03400000000360337bc" target="_blank" onclick="event.stopPropagation()">
+          在小红书查看 →
+        </a>
+      </div>
+    </div>
+    <div class="card" onclick="window.open('https://www.xiaohongshu.com/explore/69ecc4ed0000000036001909','_blank')">
+      <div class="card-rank">9️⃣</div>
+      <div class="card-cover">
+        <img src="http://sns-webpic-qc.xhscdn.com/202605181705/fed9a5e549af7ab38960d7d3e8a46633/1040g2sg31vct6vcvk0eg5q0eto6jjppihi5vsso!nd_dft_wlteh_webp_3" alt="北京徒步党抄作业！38条登山路线变大神！" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback" style="display:none">🏔️</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="author">@野渡Wild</span>
+          <span class="pt">6天前</span>
+        </div>
+        <h2 class="card-title">北京徒步党抄作业！38条登山路线变大神！</h2>
+        <p class="card-desc">在北京玩了10年徒步，整理出这38条私藏登山路线，直接抄作业！<br>💡 徒步出行小tips<br>1. 路线选择：新手优先选成熟景区路线，先练体能再挑战进阶路线。<br>2. 装备准备：穿防滑登山鞋，做好防晒和保暖，别穿帆布鞋、小白鞋，防滑性不好容易打滑~<br>3. 补给准备：带够饮用水（夏天建议1.5L/人起步）和电解质水，搭配能量棒、牛肉干等补充体力的食物。<br>4. 安全第一：非成熟景区路线一定要结伴出行，提前下载离线地图，不单独走未开发路段，天气不佳时建议取消行程！<br>5. 无痕徒步：带走所有垃圾，不破坏植被，不打扰小动物，一起保护户外环境~<br>#北京徒步[话题]# #北京登山[话题]# #北京周末去哪儿[话题]</p>
+        <div class="card-stats">
+          <span>👍 513</span>
+          <span>❤️ 1.0k</span>
+          <span>💬 60</span>
+        </div>
+        <a class="card-link" href="https://www.xiaohongshu.com/explore/69ecc4ed0000000036001909" target="_blank" onclick="event.stopPropagation()">
+          在小红书查看 →
+        </a>
+      </div>
+    </div>
+    <div class="card" onclick="window.open('https://www.xiaohongshu.com/explore/6a02b38a00000000080278a9','_blank')">
+      <div class="card-rank">🔟</div>
+      <div class="card-cover">
+        <img src="http://sns-webpic-qc.xhscdn.com/202605181705/51de368606fc3f0a307a70d3f8d8a539/spectrum/1040g0k032029qi6p54005n0ts461bptgp2en0n8!nd_dft_wlteh_webp_3" alt="单日轻装徒步|包里都要带点啥？" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback" style="display:none">🏔️</div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="author">@英雄卡布达</span>
+          <span class="pt">5天前</span>
+        </div>
+        <h2 class="card-title">单日轻装徒步|包里都要带点啥？</h2>
+        <p class="card-desc">单日徒步不知道该带什么？装备的周全往往直接影响到徒步的体验感，这期视频我帮你整理了一份「户外清单」，帮你专注享受户外的乐趣！<br><br>#徒步[话题]# #徒步丈量世界[话题]# #徒步装备[话题]# #轻装徒步[话题]#</p>
+        <div class="card-stats">
+          <span>👍 296</span>
+          <span>❤️ 333</span>
+          <span>💬 34</span>
+        </div>
+        <a class="card-link" href="https://www.xiaohongshu.com/explore/6a02b38a00000000080278a9" target="_blank" onclick="event.stopPropagation()">
+          在小红书查看 →
+        </a>
+      </div>
+    </div>
+</div>
+
+<footer>
+  数据来源：小红书 · 采集时间：2026-05-18 &nbsp;|&nbsp; 仅供内容趋势参考
+</footer>
+
+</body>
+</html>
